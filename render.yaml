@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: go-fiber-auth-loveletter
+    env: go
+    plan: free
+    buildCommand: |
+      if [ ! -f go.mod ]; then
+        go mod init loveletter-auth
+      fi
+      go mod tidy
+      go build -o loveletter-auth .
+    startCommand: ./loveletter-auth

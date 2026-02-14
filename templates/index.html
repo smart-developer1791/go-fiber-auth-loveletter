@@ -1,0 +1,1682 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>💌 Love Letter ~ Valentine's Day 2025</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/gsap@3.12.4/dist/gsap.min.js"></script>
+    <script
+      defer
+      src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"
+    ></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              parchment: {
+                light: "#fef9f3",
+                DEFAULT: "#f5e6d3",
+                dark: "#e8d4be",
+              },
+              sepia: { light: "#a67c52", DEFAULT: "#704214", dark: "#4a2c0a" },
+              wax: { light: "#d42a2a", DEFAULT: "#8b0000", dark: "#5c0000" },
+              ink: "#1a1a2e",
+              rose: { light: "#fce4ec", DEFAULT: "#c41e3a", dark: "#7b0a1e" },
+            },
+            fontFamily: {
+              hand: ["Caveat", "cursive"],
+              serif: ["EB Garamond", "Crimson Text", "serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      [x-cloak] {
+        display: none !important;
+      }
+
+      /* Paper Texture */
+      .paper {
+        background:
+          url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23noise)'/%3E%3C/svg%3E"),
+          linear-gradient(135deg, #fef9f3 0%, #f5e6d3 50%, #e8d4be 100%);
+        background-blend-mode: soft-light;
+        color: #4a2c0a;
+      }
+
+      .paper-lines {
+        background-image: repeating-linear-gradient(
+          transparent,
+          transparent 27px,
+          rgba(112, 66, 20, 0.08) 27px,
+          rgba(112, 66, 20, 0.08) 28px
+        );
+        line-height: 1.6;
+      }
+
+      .paper p,
+      .paper label,
+      .paper li,
+      .paper button {
+        line-height: 1.5;
+        letter-spacing: 0.01em;
+      }
+
+      .font-hand {
+        letter-spacing: 0.01em;
+      }
+
+      /* Letter Fold Styles */
+      .letter-container {
+        perspective: 2000px;
+        transform-style: preserve-3d;
+      }
+
+      .fold {
+        transform-style: preserve-3d;
+        backface-visibility: hidden;
+      }
+
+      .fold-top {
+        transform-origin: bottom center;
+      }
+
+      .fold-bottom {
+        transform-origin: top center;
+      }
+
+      .fold-left {
+        transform-origin: right center;
+      }
+
+      .fold-right {
+        transform-origin: left center;
+      }
+
+      /* Wax Seal */
+      .wax-seal {
+        background: radial-gradient(
+          circle at 35% 35%,
+          #d42a2a 0%,
+          #8b0000 40%,
+          #5c0000 100%
+        );
+        box-shadow:
+          inset -2px -2px 8px rgba(0, 0, 0, 0.3),
+          inset 2px 2px 8px rgba(255, 255, 255, 0.2),
+          0 8px 20px rgba(0, 0, 0, 0.4);
+      }
+
+      .wax-seal::before {
+        content: "♡";
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        color: rgba(255, 255, 255, 0.9);
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+      }
+
+      .seal-crack {
+        position: absolute;
+        background: linear-gradient(
+          90deg,
+          transparent 0%,
+          rgba(92, 0, 0, 0.8) 50%,
+          transparent 100%
+        );
+        height: 2px;
+        width: 0;
+      }
+
+      /* Ink & Quill */
+      .ink-input {
+        background: transparent;
+        border: none;
+        border-bottom: 1px dashed rgba(112, 66, 20, 0.5);
+        caret-color: #704214;
+        color: #35210c;
+        font-weight: 500;
+      }
+
+      .ink-input:focus {
+        outline: none;
+        border-bottom: 2px solid rgba(139, 0, 0, 0.7);
+        background: rgba(255, 255, 255, 0.25);
+      }
+
+      .ink-input::placeholder {
+        color: rgba(112, 66, 20, 0.55);
+        font-style: italic;
+      }
+
+      /* Ink Bottle Strength */
+      .ink-bottle {
+        position: relative;
+        width: 40px;
+        height: 60px;
+      }
+
+      .ink-level {
+        position: absolute;
+        bottom: 8px;
+        left: 8px;
+        right: 8px;
+        background: linear-gradient(to top, #1a1a2e 0%, #2d2d4a 100%);
+        border-radius: 0 0 4px 4px;
+        transition: height 0.5s ease;
+      }
+
+      /* Quill Animation */
+      @keyframes quill-write {
+        0%,
+        100% {
+          transform: rotate(-45deg) translateY(0);
+        }
+        50% {
+          transform: rotate(-43deg) translateY(-2px);
+        }
+      }
+
+      .quill-writing {
+        animation: quill-write 0.5s ease-in-out infinite;
+      }
+
+      /* Typewriter Effect */
+      .typewriter {
+        overflow: hidden;
+        white-space: nowrap;
+        animation: typing 2s steps(30, end);
+      }
+
+      @keyframes typing {
+        from {
+          width: 0;
+        }
+        to {
+          width: 100%;
+        }
+      }
+
+      /* Checkbox as Seal */
+      .seal-checkbox {
+        appearance: none;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 35%, #d42a2a 0%, #8b0000 60%);
+        cursor: pointer;
+        position: relative;
+        box-shadow: inset -1px -1px 3px rgba(0, 0, 0, 0.3);
+      }
+
+      .seal-checkbox:checked {
+        background: radial-gradient(circle at 35% 35%, #2d5a27 0%, #1a3d15 60%);
+      }
+
+      .seal-checkbox:checked::after {
+        content: "✓";
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 14px;
+      }
+
+      /* Floating Elements */
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-10px) rotate(2deg);
+        }
+      }
+
+      .float {
+        animation: float 4s ease-in-out infinite;
+      }
+
+      /* Page Curl */
+      .page-curl {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, transparent 50%, #e8d4be 50%);
+        box-shadow: -3px -3px 5px rgba(0, 0, 0, 0.1);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: none;
+        padding: 0;
+      }
+
+      .page-curl:hover {
+        width: 70px;
+        height: 70px;
+      }
+
+      /* Dashboard Decorations */
+      .corner-flourish {
+        position: absolute;
+        width: 60px;
+        height: 60px;
+        opacity: 0.3;
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      .corner-flourish::before,
+      .corner-flourish::after {
+        content: "";
+        position: absolute;
+        background: #704214;
+      }
+
+      .corner-flourish.top-left::before {
+        width: 2px;
+        height: 40px;
+        top: 0;
+        left: 20px;
+      }
+
+      .corner-flourish.top-left::after {
+        width: 40px;
+        height: 2px;
+        top: 20px;
+        left: 0;
+      }
+
+      .letter-scroll {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(112, 66, 20, 0.65) rgba(232, 212, 190, 0.55);
+      }
+
+      .letter-scroll::-webkit-scrollbar {
+        width: 10px;
+      }
+
+      .letter-scroll::-webkit-scrollbar-track {
+        background: linear-gradient(
+          180deg,
+          rgba(245, 230, 211, 0.8) 0%,
+          rgba(232, 212, 190, 0.65) 100%
+        );
+        border-radius: 999px;
+        margin-block: 8px;
+      }
+
+      .letter-scroll::-webkit-scrollbar-thumb {
+        background: linear-gradient(
+          180deg,
+          rgba(112, 66, 20, 0.7) 0%,
+          rgba(74, 44, 10, 0.85) 100%
+        );
+        border: 2px solid rgba(245, 230, 211, 0.75);
+        border-radius: 999px;
+      }
+
+      .letter-scroll::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(
+          180deg,
+          rgba(92, 54, 16, 0.75) 0%,
+          rgba(59, 35, 10, 0.9) 100%
+        );
+      }
+    </style>
+  </head>
+  <body
+    class="min-h-screen bg-gradient-to-br from-amber-950 via-rose-950 to-slate-900 overflow-x-hidden overflow-y-auto"
+    x-data="app()"
+    x-init="init()"
+  >
+    <!-- Background Decorations -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden">
+      <!-- Floating Rose Petals -->
+      <template x-for="i in 12">
+        <div
+          class="absolute opacity-20"
+          :style="`left: ${Math.random() * 100}%; top: ${Math.random() * 100}%;
+                          animation: float ${4 + Math.random() * 4}s ease-in-out infinite;
+                          animation-delay: ${Math.random() * 2}s;`"
+        >
+          <svg
+            class="w-6 h-6 text-rose-300"
+            fill="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <ellipse
+              cx="12"
+              cy="14"
+              rx="5"
+              ry="8"
+              transform="rotate(-20 12 14)"
+            />
+          </svg>
+        </div>
+      </template>
+
+      <!-- Quill Decoration -->
+      <div
+        class="absolute top-8 right-8 text-5xl opacity-30 hidden md:block"
+        :class="{'quill-writing': isTyping}"
+      >
+        ✒️
+      </div>
+
+      <!-- Candle Glow -->
+      <div
+        class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-gradient-to-t from-amber-500/20 to-transparent rounded-full blur-3xl"
+      ></div>
+    </div>
+
+    <!-- Main Letter Container -->
+    <div
+      class="min-h-screen flex items-center justify-center p-4 md:p-6 relative z-10"
+    >
+      <div class="letter-container w-full max-w-xl">
+        <!-- ============ SEALED LETTER (Initial State) ============ -->
+        <div
+          x-cloak
+          x-show="currentView === 'sealed'"
+          x-transition:leave="transition ease-in duration-500"
+          x-transition:leave-start="opacity-100 scale-100"
+          x-transition:leave-end="opacity-0 scale-90"
+          class="relative"
+          id="sealed-letter"
+        >
+          <!-- Envelope -->
+          <div class="paper rounded-lg shadow-2xl overflow-hidden">
+            <!-- Envelope Flap -->
+            <div
+              class="h-32 bg-gradient-to-b from-parchment-dark to-parchment relative"
+              style="clip-path: polygon(0 100%, 50% 30%, 100% 100%)"
+            ></div>
+
+            <!-- Envelope Body -->
+            <div class="h-48 bg-parchment -mt-1 relative">
+              <!-- Address Lines -->
+              <div class="absolute inset-x-8 top-8 space-y-3">
+                <div class="h-px bg-sepia/20"></div>
+                <div class="h-px bg-sepia/20 w-3/4"></div>
+                <div class="h-px bg-sepia/20 w-1/2"></div>
+              </div>
+
+              <!-- Stamp -->
+              <div
+                class="absolute top-4 right-4 w-16 h-20 border-2 border-sepia/30 rounded flex items-center justify-center bg-rose-light/30"
+              >
+                <div class="text-center">
+                  <div class="text-2xl">💕</div>
+                  <div class="font-serif text-xs text-sepia">2025</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Wax Seal -->
+          <button
+            @click="breakSeal()"
+            class="wax-seal absolute left-1/2 -translate-x-1/2 -bottom-8 w-20 h-20 rounded-full cursor-pointer hover:scale-110 transition-transform duration-300 z-20"
+            id="wax-seal"
+            aria-label="Break wax seal"
+          >
+            <!-- Crack lines (animated on click) -->
+            <div
+              class="seal-crack absolute top-1/2 left-0 right-0"
+              id="crack1"
+            ></div>
+            <div
+              class="seal-crack absolute top-1/4 left-1/4 rotate-45"
+              id="crack2"
+            ></div>
+            <div
+              class="seal-crack absolute top-3/4 left-1/4 -rotate-45"
+              id="crack3"
+            ></div>
+          </button>
+
+          <!-- Hint -->
+          <p class="text-center mt-16 font-hand text-2xl text-amber-100/90">
+            Click the seal to open...
+          </p>
+        </div>
+
+        <!-- ============ UNFOLDED LETTER ============ -->
+        <div
+          x-cloak
+          x-show="currentView !== 'sealed'"
+          x-transition:enter="transition ease-out duration-700 delay-500"
+          x-transition:enter-start="opacity-0"
+          x-transition:enter-end="opacity-100"
+          class="paper paper-lines letter-scroll rounded-lg shadow-2xl relative overflow-x-hidden overflow-y-auto max-h-[88vh] leading-relaxed"
+          id="unfolded-letter"
+        >
+          <!-- Corner Flourishes -->
+          <div class="corner-flourish top-left absolute top-2 left-2"></div>
+          <div class="corner-flourish absolute top-2 right-2 rotate-90"></div>
+
+          <!-- Letter Header -->
+          <div class="relative z-20 px-8 pt-8 pb-4 border-b border-sepia/10">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <span class="text-4xl">💌</span>
+                <div>
+                  <h1 class="font-hand text-3xl text-sepia">Love Letter</h1>
+                  <p class="font-serif text-sm text-sepia/80 italic">
+                    Valentine's Day 2025
+                  </p>
+                </div>
+              </div>
+
+              <!-- View Tabs -->
+              <div x-show="currentView !== 'dashboard'" class="flex gap-2">
+                <button
+                  @click="switchToView('login')"
+                  :class="currentView === 'login' ? 'bg-wax text-white' : 'text-sepia/80 hover:text-sepia'"
+                  class="px-3 py-1 rounded-full font-serif text-sm transition-colors"
+                >
+                  Open
+                </button>
+                <button
+                  @click="switchToView('register')"
+                  :class="currentView === 'register' ? 'bg-wax text-white' : 'text-sepia/80 hover:text-sepia'"
+                  class="px-3 py-1 rounded-full font-serif text-sm transition-colors"
+                >
+                  Write
+                </button>
+              </div>
+
+              <!-- Logout (Dashboard) -->
+              <button
+                x-show="currentView === 'dashboard'"
+                @click="logout()"
+                class="px-4 py-2 border border-sepia/30 rounded-lg font-serif text-sepia/90 hover:bg-sepia/10 transition-colors"
+              >
+                Seal & Leave
+              </button>
+            </div>
+          </div>
+
+          <!-- ============ LOGIN FORM ============ -->
+          <div
+            x-cloak
+            x-show="currentView === 'login'"
+            x-transition:enter="transition ease-out duration-300"
+            x-transition:enter-start="opacity-0 translate-x-4"
+            x-transition:enter-end="opacity-100 translate-x-0"
+            class="relative z-10 px-8 py-6"
+          >
+            <p
+              class="font-hand text-2xl text-sepia/90 mb-6"
+              id="login-greeting"
+            >
+              My Dearest...
+            </p>
+
+            <form @submit.prevent="submitLogin()" class="space-y-6">
+              <!-- Email -->
+              <div>
+                <label class="font-hand text-xl text-sepia/80 block mb-2">
+                  From whom does this letter come?
+                </label>
+                <input
+                  type="email"
+                  x-model="loginForm.email"
+                  @blur="validateLoginEmail()"
+                  @input="clearLoginError('email'); isTyping = true"
+                  @blur.away="isTyping = false"
+                  :class="{'border-wax': loginErrors.email, 'border-green-700': loginValidated.email}"
+                  class="ink-input w-full py-3 font-serif text-lg text-ink"
+                  placeholder="your.heart@love.letter"
+                />
+                <p
+                  x-show="loginErrors.email"
+                  x-text="loginErrors.email"
+                  class="font-serif text-sm text-wax mt-1 italic"
+                ></p>
+              </div>
+
+              <!-- Password -->
+              <div>
+                <label class="font-hand text-xl text-sepia/80 block mb-2">
+                  Whisper the secret word...
+                </label>
+                <div class="relative">
+                  <input
+                    :type="showLoginPassword ? 'text' : 'password'"
+                    x-model="loginForm.password"
+                    @input="clearLoginError('password'); isTyping = true"
+                    @blur="isTyping = false"
+                    :class="{'border-wax': loginErrors.password}"
+                    class="ink-input w-full py-3 font-serif text-lg text-ink pr-16"
+                    placeholder="••••••••"
+                  />
+                  <button
+                    type="button"
+                    @click="showLoginPassword = !showLoginPassword"
+                    class="absolute right-0 top-1/2 -translate-y-1/2 font-serif text-sm text-sepia/75 hover:text-sepia"
+                  >
+                    <span x-text="showLoginPassword ? 'hide' : 'reveal'"></span>
+                  </button>
+                </div>
+                <p
+                  x-show="loginErrors.password"
+                  x-text="loginErrors.password"
+                  class="font-serif text-sm text-wax mt-1 italic"
+                ></p>
+              </div>
+
+              <!-- Remember Me (Seal Checkbox) -->
+              <div class="flex items-center gap-3">
+                <input
+                  type="checkbox"
+                  x-model="loginForm.rememberMe"
+                  class="seal-checkbox"
+                  id="remember"
+                />
+                <label
+                  for="remember"
+                  class="font-hand text-lg text-sepia/90 cursor-pointer"
+                >
+                  Keep my letter unsealed (Remember me)
+                </label>
+              </div>
+
+              <!-- Error -->
+              <div
+                x-show="loginErrors.general"
+                class="p-4 bg-wax/10 border border-wax/30 rounded-lg"
+              >
+                <p
+                  class="font-serif text-wax text-center italic"
+                  x-text="loginErrors.general"
+                ></p>
+              </div>
+
+              <!-- Success -->
+              <div
+                x-show="successMessage"
+                class="p-4 bg-green-900/20 border border-green-700/30 rounded-lg"
+              >
+                <p
+                  class="font-serif text-green-800 text-center italic"
+                  x-text="successMessage"
+                ></p>
+              </div>
+
+              <!-- Signature -->
+              <p class="font-hand text-xl text-sepia/75 text-right">
+                Forever yours...
+              </p>
+
+              <!-- Submit -->
+              <button
+                type="submit"
+                :disabled="loginLoading"
+                class="w-full py-4 bg-gradient-to-r from-wax-light via-wax to-wax-light text-white font-serif text-lg rounded-lg hover:shadow-lg hover:shadow-wax/30 transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+              >
+                <span x-show="!loginLoading">Open the Letter</span>
+                <span x-show="loginLoading" class="flex items-center gap-2">
+                  <svg
+                    class="animate-spin h-5 w-5"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                  >
+                    <circle
+                      class="opacity-25"
+                      cx="12"
+                      cy="12"
+                      r="10"
+                      stroke="currentColor"
+                      stroke-width="4"
+                    ></circle>
+                    <path
+                      class="opacity-75"
+                      fill="currentColor"
+                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+                    ></path>
+                  </svg>
+                  Breaking seal...
+                </span>
+              </button>
+            </form>
+
+            <!-- Demo -->
+            <div
+              class="mt-6 p-4 bg-sepia/5 rounded-lg border border-sepia/10 text-center"
+            >
+              <p class="font-hand text-lg text-sepia/75">~ Sample Letter ~</p>
+              <p class="font-serif text-sm text-sepia/80">
+                beloved@loveletter.heart / love2025
+              </p>
+            </div>
+          </div>
+
+          <!-- ============ REGISTER FORM ============ -->
+          <div
+            x-cloak
+            x-show="currentView === 'register'"
+            x-transition:enter="transition ease-out duration-300"
+            x-transition:enter-start="opacity-0 translate-x-4"
+            x-transition:enter-end="opacity-100 translate-x-0"
+            class="relative z-10 px-8 py-6"
+          >
+            <p class="font-hand text-2xl text-sepia/90 mb-6">
+              Begin your confession...
+            </p>
+
+            <form @submit.prevent="submitRegister()" class="space-y-5">
+              <!-- Email -->
+              <div>
+                <label class="font-hand text-xl text-sepia/80 block mb-2">
+                  Your return address
+                </label>
+                <div class="relative">
+                  <input
+                    type="email"
+                    x-model="registerForm.email"
+                    @input="debouncedValidateEmail(); isTyping = true"
+                    @blur="isTyping = false"
+                    :class="{
+                                           'border-wax': registerErrors.email, 
+                                           'border-green-700': registerValidated.email
+                                       }"
+                    class="ink-input w-full py-3 font-serif text-lg text-ink"
+                    placeholder="your.heart@love.letter"
+                  />
+                  <span
+                    x-show="registerValidating.email"
+                    class="absolute right-0 top-1/2 -translate-y-1/2 text-sepia/75"
+                  >
+                    ✍️
+                  </span>
+                  <span
+                    x-show="registerValidated.email && !registerErrors.email"
+                    class="absolute right-0 top-1/2 -translate-y-1/2 text-green-700"
+                  >
+                    ✓
+                  </span>
+                </div>
+                <p
+                  x-show="registerErrors.email"
+                  x-text="registerErrors.email"
+                  class="font-serif text-sm text-wax mt-1 italic"
+                ></p>
+                <p
+                  x-show="registerValidated.email && !registerErrors.email"
+                  class="font-serif text-sm text-green-700 mt-1 italic"
+                >
+                  Address available ✓
+                </p>
+              </div>
+
+              <!-- Phone -->
+              <div>
+                <label class="font-hand text-xl text-sepia/80 block mb-2">
+                  Where can the messenger find you?
+                </label>
+                <input
+                  type="tel"
+                  x-model="registerForm.phone"
+                  @input="formatPhone(); clearRegisterError('phone'); isTyping = true"
+                  @blur="validatePhone(); isTyping = false"
+                  :class="{'border-wax': registerErrors.phone, 'border-green-700': registerValidated.phone}"
+                  class="ink-input w-full py-3 font-serif text-lg text-ink"
+                  placeholder="+1 (555) 123-4567"
+                />
+                <p
+                  x-show="registerErrors.phone"
+                  x-text="registerErrors.phone"
+                  class="font-serif text-sm text-wax mt-1 italic"
+                ></p>
+              </div>
+
+              <!-- Password with Ink Bottle -->
+              <div>
+                <label class="font-hand text-xl text-sepia/80 block mb-2">
+                  Create your secret word
+                </label>
+                <div class="flex gap-4 items-end">
+                  <div class="flex-1 relative">
+                    <input
+                      :type="showRegisterPassword ? 'text' : 'password'"
+                      x-model="registerForm.password"
+                      @input="checkPasswordStrength(); clearRegisterError('password'); isTyping = true"
+                      @blur="validatePassword(); isTyping = false"
+                      :class="{'border-wax': registerErrors.password}"
+                      class="ink-input w-full py-3 font-serif text-lg text-ink pr-16"
+                      placeholder="••••••••"
+                    />
+                    <button
+                      type="button"
+                      @click="showRegisterPassword = !showRegisterPassword"
+                      class="absolute right-0 top-1/2 -translate-y-1/2 font-serif text-sm text-sepia/75 hover:text-sepia"
+                    >
+                      <span
+                        x-text="showRegisterPassword ? 'hide' : 'reveal'"
+                      ></span>
+                    </button>
+                  </div>
+
+                  <!-- Ink Bottle Strength Indicator -->
+                  <div class="ink-bottle flex-shrink-0" title="Ink Strength">
+                    <!-- Bottle Shape -->
+                    <svg class="w-10 h-16" viewBox="0 0 40 64">
+                      <!-- Bottle outline -->
+                      <path
+                        d="M12 16 L12 8 L28 8 L28 16 L32 20 L32 56 Q32 60 28 60 L12 60 Q8 60 8 56 L8 20 Z"
+                        fill="none"
+                        stroke="#704214"
+                        stroke-width="2"
+                        opacity="0.3"
+                      />
+                      <!-- Ink fill -->
+                      <clipPath id="bottle-clip">
+                        <path
+                          d="M12 16 L12 8 L28 8 L28 16 L32 20 L32 56 Q32 60 28 60 L12 60 Q8 60 8 56 L8 20 Z"
+                        />
+                      </clipPath>
+                      <rect
+                        x="8"
+                        :y="60 - passwordStrength * 12"
+                        width="24"
+                        :height="passwordStrength * 12"
+                        fill="url(#ink-gradient)"
+                        clip-path="url(#bottle-clip)"
+                        class="transition-all duration-500"
+                      />
+                      <defs>
+                        <linearGradient
+                          id="ink-gradient"
+                          x1="0%"
+                          y1="100%"
+                          x2="0%"
+                          y2="0%"
+                        >
+                          <stop offset="0%" stop-color="#1a1a2e" />
+                          <stop offset="100%" stop-color="#3d3d5c" />
+                        </linearGradient>
+                      </defs>
+                    </svg>
+                  </div>
+                </div>
+
+                <!-- Strength Text -->
+                <div x-show="registerForm.password.length > 0" class="mt-2">
+                  <p
+                    class="font-hand text-lg"
+                    :class="strengthTextColors[passwordStrength]"
+                  >
+                    <span x-text="strengthLabels[passwordStrength]"></span>
+                  </p>
+                </div>
+
+                <p
+                  x-show="registerErrors.password"
+                  x-text="registerErrors.password"
+                  class="font-serif text-sm text-wax mt-1 italic"
+                ></p>
+              </div>
+
+              <!-- Confirm Password -->
+              <div>
+                <label class="font-hand text-xl text-sepia/80 block mb-2">
+                  Repeat the secret word
+                </label>
+                <input
+                  :type="showRegisterPassword ? 'text' : 'password'"
+                  x-model="registerForm.confirmPassword"
+                  @input="validateConfirmPassword(); isTyping = true"
+                  @blur="isTyping = false"
+                  :class="{
+                                       'border-wax': registerErrors.confirmPassword, 
+                                       'border-green-700': registerValidated.confirmPassword
+                                   }"
+                  class="ink-input w-full py-3 font-serif text-lg text-ink"
+                  placeholder="••••••••"
+                />
+                <p
+                  x-show="registerErrors.confirmPassword"
+                  x-text="registerErrors.confirmPassword"
+                  class="font-serif text-sm text-wax mt-1 italic"
+                ></p>
+                <p
+                  x-show="registerValidated.confirmPassword && !registerErrors.confirmPassword"
+                  class="font-serif text-sm text-green-700 mt-1 italic"
+                >
+                  Words match ✓
+                </p>
+              </div>
+
+              <!-- Error -->
+              <div
+                x-show="registerErrors.general"
+                class="p-4 bg-wax/10 border border-wax/30 rounded-lg"
+              >
+                <p
+                  class="font-serif text-wax text-center italic"
+                  x-text="registerErrors.general"
+                ></p>
+              </div>
+
+              <!-- Success -->
+              <div
+                x-show="successMessage"
+                class="p-4 bg-green-900/20 border border-green-700/30 rounded-lg"
+              >
+                <p
+                  class="font-serif text-green-800 text-center italic"
+                  x-text="successMessage"
+                ></p>
+              </div>
+
+              <!-- Signature -->
+              <p class="font-hand text-xl text-sepia/75 text-right">
+                With all my heart...
+              </p>
+
+              <!-- Submit -->
+              <button
+                type="submit"
+                :disabled="registerLoading"
+                class="w-full py-4 bg-gradient-to-r from-wax-light via-wax to-wax-light text-white font-serif text-lg rounded-lg hover:shadow-lg hover:shadow-wax/30 transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+              >
+                <span x-show="!registerLoading">Seal & Send</span>
+                <span x-show="registerLoading" class="flex items-center gap-2">
+                  <svg
+                    class="animate-spin h-5 w-5"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                  >
+                    <circle
+                      class="opacity-25"
+                      cx="12"
+                      cy="12"
+                      r="10"
+                      stroke="currentColor"
+                      stroke-width="4"
+                    ></circle>
+                    <path
+                      class="opacity-75"
+                      fill="currentColor"
+                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+                    ></path>
+                  </svg>
+                  Sealing...
+                </span>
+              </button>
+            </form>
+          </div>
+
+          <!-- ============ DASHBOARD ============ -->
+          <div
+            x-cloak
+            x-show="currentView === 'dashboard'"
+            x-transition:enter="transition ease-out duration-500"
+            x-transition:enter-start="opacity-0"
+            x-transition:enter-end="opacity-100"
+            class="relative z-10 px-8 py-6"
+          >
+            <!-- Welcome Section -->
+            <div class="text-center mb-8 pb-6 border-b border-sepia/10">
+              <div class="inline-block text-6xl mb-4 float">💝</div>
+              <h2 class="font-hand text-4xl text-sepia mb-2">
+                Your Love Letter
+              </h2>
+              <p class="font-serif text-sepia/80 italic">
+                Valentine's Day 2025
+              </p>
+            </div>
+
+            <!-- User Card / Edit Form -->
+            <div class="relative">
+              <!-- View Mode -->
+              <div x-show="!isEditing" class="space-y-4">
+                <div
+                  class="flex items-center justify-between p-4 bg-parchment-dark/75 rounded-lg"
+                >
+                  <div class="flex items-center gap-3">
+                    <span class="text-2xl">📧</span>
+                    <div>
+                      <p class="font-hand text-lg text-sepia/80">Address</p>
+                      <p class="font-serif text-sepia" x-text="user.email"></p>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="flex items-center justify-between p-4 bg-parchment-dark/75 rounded-lg"
+                >
+                  <div class="flex items-center gap-3">
+                    <span class="text-2xl">📱</span>
+                    <div>
+                      <p class="font-hand text-lg text-sepia/80">Messenger</p>
+                      <p class="font-serif text-sepia" x-text="user.phone"></p>
+                    </div>
+                  </div>
+                </div>
+
+                <button
+                  @click="startEditing()"
+                  class="w-full py-3 border-2 border-dashed border-sepia/30 rounded-lg font-hand text-xl text-sepia/80 hover:border-sepia/50 hover:text-sepia transition-colors"
+                >
+                  ✏️ Rewrite this letter
+                </button>
+              </div>
+
+              <!-- Edit Mode -->
+              <div x-show="isEditing" class="space-y-5">
+                <form @submit.prevent="submitUpdate()">
+                  <!-- Email -->
+                  <div class="mb-4">
+                    <label class="font-hand text-xl text-sepia/80 block mb-2">
+                      New Address
+                    </label>
+                    <input
+                      type="email"
+                      x-model="editForm.email"
+                      @input="validateEditEmail()"
+                      :class="{'border-wax': editErrors.email, 'border-green-700': editValidated.email}"
+                      class="ink-input w-full py-3 font-serif text-lg text-ink"
+                      placeholder="your@new.address"
+                    />
+                    <p
+                      x-show="editErrors.email"
+                      x-text="editErrors.email"
+                      class="font-serif text-sm text-wax mt-1 italic"
+                    ></p>
+                  </div>
+
+                  <!-- Phone -->
+                  <div class="mb-4">
+                    <label class="font-hand text-xl text-sepia/80 block mb-2">
+                      New Messenger
+                    </label>
+                    <input
+                      type="tel"
+                      x-model="editForm.phone"
+                      @input="formatEditPhone()"
+                      :class="{'border-wax': editErrors.phone}"
+                      class="ink-input w-full py-3 font-serif text-lg text-ink"
+                      placeholder="+1 (555) 123-4567"
+                    />
+                    <p
+                      x-show="editErrors.phone"
+                      x-text="editErrors.phone"
+                      class="font-serif text-sm text-wax mt-1 italic"
+                    ></p>
+                  </div>
+
+                  <!-- New Password (Optional) -->
+                  <div class="mb-4">
+                    <label class="font-hand text-xl text-sepia/80 block mb-2">
+                      New Secret Word <span class="text-sm">(optional)</span>
+                    </label>
+                    <input
+                      type="password"
+                      x-model="editForm.newPassword"
+                      :class="{'border-wax': editErrors.newPassword}"
+                      class="ink-input w-full py-3 font-serif text-lg text-ink"
+                      placeholder="Leave empty to keep current"
+                    />
+                    <p
+                      x-show="editErrors.newPassword"
+                      x-text="editErrors.newPassword"
+                      class="font-serif text-sm text-wax mt-1 italic"
+                    ></p>
+                  </div>
+
+                  <!-- Error -->
+                  <div
+                    x-show="editErrors.general"
+                    class="p-4 bg-wax/10 border border-wax/30 rounded-lg mb-4"
+                  >
+                    <p
+                      class="font-serif text-wax text-center italic"
+                      x-text="editErrors.general"
+                    ></p>
+                  </div>
+
+                  <!-- Success -->
+                  <div
+                    x-show="editSuccess"
+                    class="p-4 bg-green-900/20 border border-green-700/30 rounded-lg mb-4"
+                  >
+                    <p
+                      class="font-serif text-green-800 text-center italic"
+                      x-text="editSuccess"
+                    ></p>
+                  </div>
+
+                  <!-- Buttons -->
+                  <div class="flex gap-4">
+                    <button
+                      type="button"
+                      @click="cancelEditing()"
+                      class="flex-1 py-3 border border-sepia/30 rounded-lg font-serif text-sepia hover:bg-sepia/10 transition-colors"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="submit"
+                      :disabled="editLoading"
+                      class="flex-1 py-3 bg-wax text-white rounded-lg font-serif hover:bg-wax-dark transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+                    >
+                      <span x-show="!editLoading">Save Changes</span>
+                      <span x-show="editLoading">Saving...</span>
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <!-- Quote -->
+            <div class="mt-8 pt-6 border-t border-sepia/10 text-center">
+              <p class="font-serif text-lg text-sepia/90 italic">
+                "The best love letters are written by those who don't know how
+                to write."
+              </p>
+              <p class="font-hand text-sepia/75 mt-2">— Anatole France</p>
+            </div>
+
+            <!-- Page Curl -->
+            <button
+              type="button"
+              class="page-curl"
+              @click="logout()"
+              title="Close letter"
+              aria-label="Close letter"
+            ></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function app() {
+        return {
+          currentView: "sealed", // sealed, login, register, dashboard
+          isTyping: false,
+          user: { email: "", phone: "" },
+
+          // Login
+          loginForm: { email: "", password: "", rememberMe: false },
+          loginErrors: {},
+          loginValidated: {},
+          loginLoading: false,
+          showLoginPassword: false,
+
+          // Register
+          registerForm: {
+            email: "",
+            phone: "",
+            password: "",
+            confirmPassword: "",
+          },
+          registerErrors: {},
+          registerValidated: {},
+          registerValidating: {},
+          registerLoading: false,
+          showRegisterPassword: false,
+          passwordStrength: 0,
+
+          strengthLabels: {
+            0: "✒️ Dip your quill...",
+            1: "💧 Faint ink...",
+            2: "✍️ Light strokes...",
+            3: "📝 Bold writing!",
+            4: "🖋️ Permanent ink!",
+          },
+          strengthTextColors: {
+            0: "text-sepia/70",
+            1: "text-wax",
+            2: "text-amber-700",
+            3: "text-green-700",
+            4: "text-emerald-700",
+          },
+
+          // Dashboard / Edit
+          isEditing: false,
+          editForm: { email: "", phone: "", newPassword: "" },
+          editErrors: {},
+          editValidated: {},
+          editLoading: false,
+          editSuccess: "",
+
+          // General
+          successMessage: "",
+          emailValidateTimeout: null,
+
+          async init() {
+            // Check if user is already logged in
+            try {
+              const res = await fetch("/api/check-session");
+              const data = await res.json();
+              if (data.authenticated) {
+                this.user = data.user;
+                this.currentView = "dashboard";
+              }
+            } catch (e) {
+              console.error(e);
+            }
+          },
+
+          breakSeal() {
+            const seal = document.getElementById("wax-seal");
+            const crack1 = document.getElementById("crack1");
+            const crack2 = document.getElementById("crack2");
+            const crack3 = document.getElementById("crack3");
+
+            // GSAP Timeline for seal breaking
+            const tl = gsap.timeline();
+
+            tl.to([crack1, crack2, crack3], {
+              width: "100%",
+              duration: 0.3,
+              stagger: 0.1,
+              ease: "power2.out",
+            })
+              .to(seal, {
+                scale: 1.2,
+                opacity: 0,
+                rotation: 15,
+                duration: 0.4,
+                ease: "power2.out",
+              })
+              .to("#sealed-letter", {
+                scale: 0.9,
+                opacity: 0,
+                duration: 0.5,
+                ease: "power2.in",
+                onComplete: () => {
+                  this.currentView = "login";
+                  this.animateLetterOpen();
+                },
+              });
+          },
+
+          animateLetterOpen() {
+            // Animate letter unfolding
+            gsap.fromTo(
+              "#unfolded-letter",
+              {
+                rotationX: -90,
+                transformOrigin: "top center",
+                opacity: 0,
+              },
+              {
+                rotationX: 0,
+                opacity: 1,
+                duration: 0.8,
+                ease: "power2.out",
+                delay: 0.3,
+              },
+            );
+
+            // Typewriter effect for greeting
+            setTimeout(() => {
+              const greeting = document.getElementById("login-greeting");
+              if (greeting) {
+                greeting.style.width = "0";
+                greeting.style.overflow = "hidden";
+                greeting.style.whiteSpace = "nowrap";
+                gsap.to(greeting, {
+                  width: "auto",
+                  duration: 1.5,
+                  ease: "steps(15)",
+                });
+              }
+            }, 800);
+          },
+
+          switchToView(view) {
+            this.currentView = view;
+            this.successMessage = "";
+            this.loginErrors = {};
+            this.registerErrors = {};
+          },
+
+          // ========== LOGIN ==========
+
+          clearLoginError(field) {
+            delete this.loginErrors[field];
+            delete this.loginValidated[field];
+          },
+
+          async validateLoginEmail() {
+            if (!this.loginForm.email.trim()) return;
+
+            try {
+              const res = await fetch("/api/validate", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  field: "login_email",
+                  value: this.loginForm.email,
+                }),
+              });
+              const data = await res.json();
+
+              if (data.success) {
+                delete this.loginErrors.email;
+                this.loginValidated.email = true;
+              } else {
+                this.loginErrors.email = data.message;
+                delete this.loginValidated.email;
+              }
+            } catch (e) {
+              console.error(e);
+            }
+          },
+
+          async submitLogin() {
+            this.loginLoading = true;
+            this.loginErrors = {};
+            this.successMessage = "";
+
+            try {
+              const res = await fetch("/api/login", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(this.loginForm),
+              });
+              const data = await res.json();
+
+              if (data.success) {
+                this.successMessage = data.message;
+                this.user = data.data;
+
+                // Animate transition to dashboard
+                setTimeout(() => {
+                  gsap.to("#unfolded-letter", {
+                    scale: 1.02,
+                    duration: 0.3,
+                    yoyo: true,
+                    repeat: 1,
+                    onComplete: () => {
+                      this.currentView = "dashboard";
+                      this.successMessage = "";
+                    },
+                  });
+                }, 500);
+              } else {
+                if (data.field && data.field !== "general") {
+                  this.loginErrors[data.field] = data.message;
+                } else {
+                  this.loginErrors.general = data.message;
+                }
+              }
+            } catch (e) {
+              this.loginErrors.general = "Failed to send letter. Try again.";
+            } finally {
+              this.loginLoading = false;
+            }
+          },
+
+          // ========== REGISTER ==========
+
+          clearRegisterError(field) {
+            delete this.registerErrors[field];
+            delete this.registerValidated[field];
+          },
+
+          debouncedValidateEmail() {
+            this.clearRegisterError("email");
+            clearTimeout(this.emailValidateTimeout);
+
+            if (!this.registerForm.email.trim()) return;
+
+            this.registerValidating.email = true;
+            this.emailValidateTimeout = setTimeout(
+              () => this.validateEmail(),
+              500,
+            );
+          },
+
+          async validateEmail() {
+            try {
+              const res = await fetch("/api/validate", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  field: "email",
+                  value: this.registerForm.email,
+                }),
+              });
+              const data = await res.json();
+
+              if (data.success) {
+                delete this.registerErrors.email;
+                this.registerValidated.email = true;
+              } else {
+                this.registerErrors.email = data.message;
+                delete this.registerValidated.email;
+              }
+            } catch (e) {
+              console.error(e);
+            } finally {
+              delete this.registerValidating.email;
+            }
+          },
+
+          formatPhone() {
+            let digits = this.registerForm.phone.replace(/\D/g, "");
+            if (digits.length > 0) {
+              if (digits.length <= 1) {
+                this.registerForm.phone = "+" + digits;
+              } else if (digits.length <= 4) {
+                this.registerForm.phone =
+                  "+" + digits.slice(0, 1) + " (" + digits.slice(1);
+              } else if (digits.length <= 7) {
+                this.registerForm.phone =
+                  "+" +
+                  digits.slice(0, 1) +
+                  " (" +
+                  digits.slice(1, 4) +
+                  ") " +
+                  digits.slice(4);
+              } else if (digits.length <= 11) {
+                this.registerForm.phone =
+                  "+" +
+                  digits.slice(0, 1) +
+                  " (" +
+                  digits.slice(1, 4) +
+                  ") " +
+                  digits.slice(4, 7) +
+                  "-" +
+                  digits.slice(7);
+              } else {
+                this.registerForm.phone =
+                  "+" +
+                  digits.slice(0, 1) +
+                  " (" +
+                  digits.slice(1, 4) +
+                  ") " +
+                  digits.slice(4, 7) +
+                  "-" +
+                  digits.slice(7, 11);
+              }
+            }
+          },
+
+          async validatePhone() {
+            if (!this.registerForm.phone.trim()) return;
+
+            try {
+              const res = await fetch("/api/validate", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  field: "phone",
+                  value: this.registerForm.phone,
+                }),
+              });
+              const data = await res.json();
+
+              if (data.success) {
+                delete this.registerErrors.phone;
+                this.registerValidated.phone = true;
+              } else {
+                this.registerErrors.phone = data.message;
+              }
+            } catch (e) {
+              console.error(e);
+            }
+          },
+
+          checkPasswordStrength() {
+            const pwd = this.registerForm.password;
+            let s = 0;
+            if (pwd.length >= 6) s++;
+            if (pwd.length >= 8) s++;
+            if (/[A-Z]/.test(pwd) && /[a-z]/.test(pwd)) s++;
+            if (/\d/.test(pwd) && /[^A-Za-z0-9]/.test(pwd)) s++;
+            this.passwordStrength = Math.min(s, 4);
+          },
+
+          async validatePassword() {
+            if (!this.registerForm.password) return;
+
+            try {
+              const res = await fetch("/api/validate", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  field: "password",
+                  value: this.registerForm.password,
+                }),
+              });
+              const data = await res.json();
+
+              if (data.success) {
+                delete this.registerErrors.password;
+                this.registerValidated.password = true;
+              } else {
+                this.registerErrors.password = data.message;
+              }
+            } catch (e) {
+              console.error(e);
+            }
+          },
+
+          validateConfirmPassword() {
+            if (!this.registerForm.confirmPassword) return;
+
+            if (
+              this.registerForm.password !== this.registerForm.confirmPassword
+            ) {
+              this.registerErrors.confirmPassword = "Words don't match";
+              delete this.registerValidated.confirmPassword;
+            } else {
+              delete this.registerErrors.confirmPassword;
+              this.registerValidated.confirmPassword = true;
+            }
+          },
+
+          async submitRegister() {
+            this.registerLoading = true;
+            this.registerErrors = {};
+            this.successMessage = "";
+
+            try {
+              const res = await fetch("/api/register", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(this.registerForm),
+              });
+              const data = await res.json();
+
+              if (data.success) {
+                this.successMessage = data.message;
+                this.user = data.data;
+
+                setTimeout(() => {
+                  this.currentView = "dashboard";
+                  this.successMessage = "";
+                }, 1000);
+              } else {
+                if (data.field && data.field !== "general") {
+                  this.registerErrors[data.field] = data.message;
+                } else {
+                  this.registerErrors.general = data.message;
+                }
+              }
+            } catch (e) {
+              this.registerErrors.general = "Failed to send letter. Try again.";
+            } finally {
+              this.registerLoading = false;
+            }
+          },
+
+          // ========== DASHBOARD / EDIT ==========
+
+          startEditing() {
+            this.editForm.email = this.user.email;
+            this.editForm.phone = this.user.phone;
+            this.editForm.newPassword = "";
+            this.editErrors = {};
+            this.editValidated = {};
+            this.editSuccess = "";
+            this.isEditing = true;
+          },
+
+          cancelEditing() {
+            this.isEditing = false;
+            this.editErrors = {};
+            this.editSuccess = "";
+          },
+
+          async validateEditEmail() {
+            if (!this.editForm.email.trim()) return;
+
+            try {
+              const res = await fetch("/api/validate", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  field: "email_update",
+                  value: this.editForm.email,
+                }),
+              });
+              const data = await res.json();
+
+              if (data.success) {
+                delete this.editErrors.email;
+                this.editValidated.email = true;
+              } else {
+                this.editErrors.email = data.message;
+                delete this.editValidated.email;
+              }
+            } catch (e) {
+              console.error(e);
+            }
+          },
+
+          formatEditPhone() {
+            let digits = this.editForm.phone.replace(/\D/g, "");
+            if (digits.length > 0) {
+              if (digits.length <= 1) {
+                this.editForm.phone = "+" + digits;
+              } else if (digits.length <= 4) {
+                this.editForm.phone =
+                  "+" + digits.slice(0, 1) + " (" + digits.slice(1);
+              } else if (digits.length <= 7) {
+                this.editForm.phone =
+                  "+" +
+                  digits.slice(0, 1) +
+                  " (" +
+                  digits.slice(1, 4) +
+                  ") " +
+                  digits.slice(4);
+              } else if (digits.length <= 11) {
+                this.editForm.phone =
+                  "+" +
+                  digits.slice(0, 1) +
+                  " (" +
+                  digits.slice(1, 4) +
+                  ") " +
+                  digits.slice(4, 7) +
+                  "-" +
+                  digits.slice(7);
+              } else {
+                this.editForm.phone =
+                  "+" +
+                  digits.slice(0, 1) +
+                  " (" +
+                  digits.slice(1, 4) +
+                  ") " +
+                  digits.slice(4, 7) +
+                  "-" +
+                  digits.slice(7, 11);
+              }
+            }
+          },
+
+          async submitUpdate() {
+            this.editLoading = true;
+            this.editErrors = {};
+            this.editSuccess = "";
+
+            try {
+              const res = await fetch("/api/user", {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(this.editForm),
+              });
+              const data = await res.json();
+
+              if (data.success) {
+                this.editSuccess = data.message;
+                this.user = data.data;
+
+                setTimeout(() => {
+                  this.isEditing = false;
+                  this.editSuccess = "";
+                }, 1500);
+              } else {
+                if (data.field && data.field !== "general") {
+                  this.editErrors[data.field] = data.message;
+                } else {
+                  this.editErrors.general = data.message;
+                }
+              }
+            } catch (e) {
+              this.editErrors.general = "Failed to update. Try again.";
+            } finally {
+              this.editLoading = false;
+            }
+          },
+
+          async logout() {
+            // Animate letter closing
+            gsap.to("#unfolded-letter", {
+              rotationX: 90,
+              transformOrigin: "top center",
+              opacity: 0,
+              duration: 0.5,
+              ease: "power2.in",
+              onComplete: async () => {
+                try {
+                  await fetch("/api/logout", { method: "POST" });
+                } catch (e) {
+                  console.error(e);
+                }
+
+                // Reset state
+                this.user = { email: "", phone: "" };
+                this.loginForm = { email: "", password: "", rememberMe: false };
+                this.registerForm = {
+                  email: "",
+                  phone: "",
+                  password: "",
+                  confirmPassword: "",
+                };
+                this.isEditing = false;
+                this.currentView = "sealed";
+
+                // Reset sealed letter
+                gsap.set("#sealed-letter", { scale: 1, opacity: 1 });
+                gsap.set("#wax-seal", { scale: 1, opacity: 1, rotation: 0 });
+                gsap.set(["#crack1", "#crack2", "#crack3"], { width: 0 });
+              },
+            });
+          },
+        };
+      }
+    </script>
+  </body>
+</html>
